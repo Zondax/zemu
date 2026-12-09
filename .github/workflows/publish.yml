@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   publish-npm:
-    uses: zondax/_workflows/.github/workflows/_publish-npm.yaml@v6
+    uses: zondax/_workflows/.github/workflows/_publish-npm.yaml@v12
     permissions:
       contents: read
       id-token: write # Required for OIDC trusted publishing - must be in caller!
@@ -22,6 +22,6 @@ jobs:
       timeout_minutes: 15
       dry_run: false
       github_app_auth: false
-      # The shared workflow installs npm@latest, which needs Node 24 (npm 12 fails on Node 22 with EBADENGINE)
+      # The shared workflow installs npm 11 for OIDC publishing (its npm_version default)
       node_version: "24"
 
