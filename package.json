@@ -45,7 +45,7 @@
     "@ledgerhq/logs": "^6.20.0",
     "axios": "^1.20.0",
     "axios-retry": "^4.5.0",
-    "dockerode": "^4.0.12",
+    "dockerode": "^5.0.1",
     "elfy": "^1.0.0",
     "fs-extra": "^11.4.0",
     "get-port": "5.1.1",
@@ -66,10 +66,5 @@
   },
   "files": [
     "dist/**/*"
-  ],
-  "pnpm": {
-    "overrides": {
-      "uuid": "^11.1.1"
-    }
-  }
+  ]
 }
