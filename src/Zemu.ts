@@ -16,7 +16,6 @@
 
 import { dirname, resolve } from 'node:path'
 import type Transport from '@ledgerhq/hw-transport'
-import HttpTransport from '@ledgerhq/hw-transport-http'
 import type { AxiosResponse } from 'axios'
 // @ts-expect-error typings are missing
 import elfy from 'elfy'
@@ -50,6 +49,7 @@ import EmuContainer from './emulator'
 import { APDU_STATUS_CODES, getAPDUStatusMessage, isCriticalTransportError, TransportError } from './errors'
 import GRPCRouter from './grpc'
 import { http } from './http'
+import HttpTransport from './httpTransport'
 import {
   ActionKind,
   ButtonKind,
@@ -254,7 +254,7 @@ export default class Zemu {
       }
 
       try {
-        this.transport = await HttpTransport(transportUrl).open(transportUrl)
+        this.transport = await HttpTransport.open(transportUrl)
         connected = true
       } catch (e) {
         this.log(`WAIT ${this.containerName} ${elapsed} - ${e} ${transportUrl}`)

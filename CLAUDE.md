@@ -48,7 +48,7 @@ pnpm check:fix         # Run both linting and formatting with auto-fix
    - `src/buttons*.ts`: Device-specific button mappings for each model
 
 3. **Communication Layer**:
-   - Uses `@ledgerhq/hw-transport-http` for device communication
+   - `src/httpTransport.ts` sends APDUs to the Speculos HTTP endpoint (a `@ledgerhq/hw-transport` transport)
    - gRPC interface (`src/grpc/`) for advanced emulator control
    - Docker integration via `dockerode` for container management
 
